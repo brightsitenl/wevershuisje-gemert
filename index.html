@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>'t Wevershuisje — Écht Brabants genieten · Gemert</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --terra: #B85A25;
+      --terra-dark: #7A3510;
+      --terra-light: #D47840;
+      --sand: #E8D4A8;
+      --warm-white: #FDF8F0;
+      --cream: #F7F0E2;
+      --red-brown: #4A1C08;
+      --mustard: #C4941A;
+      --text-dark: #2A1205;
+      --text-mid: #5A3A20;
+    }
+
+    body { font-family: 'Source Sans 3', sans-serif; background: var(--warm-white); color: var(--text-dark); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(42, 18, 5, 0.94); backdrop-filter: blur(8px);
+      padding: 0 5%; height: 66px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-brand { font-family: 'Libre Baskerville', serif; font-size: 1.1rem; color: var(--sand); font-style: italic; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      color: rgba(232,212,168,0.8); font-size: 0.8rem; text-decoration: none;
+      letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--sand); }
+    .nav-cta {
+      background: var(--terra); color: white;
+      padding: 0.5rem 1.4rem; text-decoration: none;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      border-radius: 2px; transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--terra-light); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(155deg, var(--red-brown) 0%, var(--terra-dark) 40%, #9A4820 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 7rem 5% 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 20 Q10 0 20 20 Q30 40 40 20' fill='none' stroke='rgba(232,212,168,0.04)' stroke-width='1'/%3E%3C/svg%3E") repeat;
+    }
+    .hero-place {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      color: var(--sand); font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+      margin-bottom: 1.5rem; opacity: 0.8;
+    }
+    .hero h1 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      color: var(--cream); line-height: 1.1; margin-bottom: 0.8rem;
+    }
+    .hero h1 em { color: var(--terra-light); font-style: italic; }
+    .hero-tagline {
+      font-family: 'Libre Baskerville', serif; font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem); color: var(--sand);
+      margin-bottom: 1.5rem; opacity: 0.85;
+    }
+    .hero p {
+      max-width: 540px; color: rgba(232,212,168,0.7);
+      line-height: 1.85; margin-bottom: 2.5rem; font-size: 0.95rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .btn-terra {
+      background: var(--terra); color: white;
+      padding: 0.9rem 2.4rem; text-decoration: none; font-weight: 600;
+      font-size: 0.88rem; letter-spacing: 0.1em; text-transform: uppercase;
+      border-radius: 2px; transition: background 0.2s;
+    }
+    .btn-terra:hover { background: var(--terra-light); }
+    .btn-sand {
+      border: 2px solid rgba(232,212,168,0.45); color: var(--sand);
+      padding: 0.9rem 2.4rem; text-decoration: none; font-weight: 600;
+      font-size: 0.88rem; letter-spacing: 0.1em; text-transform: uppercase;
+      border-radius: 2px; transition: border-color 0.2s;
+    }
+    .btn-sand:hover { border-color: var(--sand); }
+
+    /* BRABANT STRIP */
+    .brabant-strip {
+      background: var(--mustard); padding: 1rem 5%;
+      display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+    }
+    .brabant-item { color: var(--red-brown); font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; }
+
+    /* ABOUT */
+    .about { padding: 6rem 5%; background: var(--warm-white); }
+    .about-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .about-visual {
+      background: linear-gradient(145deg, var(--terra) 0%, #D47840 100%);
+      border-radius: 4px; min-height: 400px;
+      display: flex; align-items: center; justify-content: center; font-size: 7rem;
+      position: relative;
+    }
+    .about-visual .owners {
+      position: absolute; bottom: 2rem; left: 2rem; right: 2rem;
+      background: rgba(42,18,5,0.85); padding: 1rem 1.5rem; border-radius: 3px; text-align: center;
+    }
+    .about-visual .owners h4 { font-family: 'Libre Baskerville', serif; color: var(--sand); margin-bottom: 0.2rem; font-style: italic; }
+    .about-visual .owners p { color: rgba(232,212,168,0.7); font-size: 0.8rem; }
+    .about-text .tag {
+      display: inline-block; color: var(--terra); font-size: 0.72rem;
+      font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.8rem;
+    }
+    .about-text h2 {
+      font-family: 'Libre Baskerville', serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      color: var(--red-brown); line-height: 1.25; margin-bottom: 1.2rem;
+    }
+    .about-text p { color: var(--text-mid); line-height: 1.9; margin-bottom: 1rem; font-size: 0.95rem; }
+    .about-text .highlight {
+      background: var(--cream); border-left: 3px solid var(--terra);
+      padding: 1rem 1.4rem; margin: 1.5rem 0; border-radius: 0 3px 3px 0;
+    }
+    .about-text .highlight p { margin: 0; font-size: 0.9rem; color: var(--terra-dark); font-weight: 600; }
+
+    /* MENU */
+    .menu-section { background: var(--cream); padding: 6rem 5%; }
+    .section-head { text-align: center; margin-bottom: 3rem; }
+    .section-head .tag { display: inline-block; color: var(--terra); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.8rem; }
+    .section-head h2 { font-family: 'Libre Baskerville', serif; font-size: clamp(1.8rem,3.5vw,2.6rem); color: var(--red-brown); }
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+    }
+    .menu-item {
+      background: white; border-radius: 3px; padding: 2rem;
+      box-shadow: 0 2px 12px rgba(74,28,8,0.08);
+      border-top: 3px solid var(--terra);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .menu-item:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(74,28,8,0.14); }
+    .menu-item .cat { font-size: 0.72rem; color: var(--terra); font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .menu-item h3 { font-family: 'Libre Baskerville', serif; color: var(--red-brown); margin-bottom: 0.5rem; }
+    .menu-item p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.7; }
+    .menu-item .prijs { color: var(--terra); font-weight: 600; margin-top: 0.8rem; }
+
+    /* TERRAS */
+    .terras {
+      background: var(--terra-dark); padding: 4.5rem 5%; text-align: center;
+    }
+    .terras h2 { font-family: 'Libre Baskerville', serif; color: var(--sand); font-size: clamp(1.8rem,3.5vw,2.6rem); margin-bottom: 1rem; }
+    .terras p { color: rgba(232,212,168,0.75); max-width: 550px; margin: 0 auto 2rem; line-height: 1.8; }
+    .terras-grid { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+    .terras-badge {
+      background: rgba(232,212,168,0.1); border: 1px solid rgba(232,212,168,0.25);
+      padding: 1rem 1.8rem; border-radius: 2px; color: var(--sand);
+      font-size: 0.88rem;
+    }
+    .terras-badge strong { display: block; font-size: 1.1rem; color: var(--terra-light); margin-bottom: 0.2rem; }
+
+    /* CONTACT */
+    .contact { background: var(--red-brown); padding: 5rem 5%; }
+    .contact .section-head .tag { color: var(--sand); }
+    .contact .section-head h2 { color: var(--cream); }
+    .contact-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem; max-width: 900px; margin: 0 auto; text-align: center;
+    }
+    .contact-block { padding: 1.8rem; }
+    .contact-block h4 { color: var(--terra-light); font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.8rem; }
+    .contact-block p { color: rgba(232,212,168,0.85); line-height: 1.8; }
+    .contact-block a { color: var(--terra-light); text-decoration: none; }
+
+    /* FOOTER */
+    footer {
+      background: var(--text-dark); padding: 1.8rem 5%;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    footer .fl { font-family: 'Libre Baskerville', serif; color: var(--sand); font-style: italic; }
+    footer p { color: rgba(232,212,168,0.3); font-size: 0.76rem; }
+
+    @media (max-width: 768px) {
+      .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .about-visual { min-height: 250px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">'t Wevershuisje</span>
+  <div class="nav-links">
+    <a href="#menu">Menu</a>
+    <a href="#over">Over ons</a>
+    <a href="#contact">Reserveer</a>
+  </div>
+  <a href="tel:0492368015" class="nav-cta">Bel ons</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-place">📍 Pandelaar 26, Gemert · Brabant</div>
+  <h1>Écht <em>Brabants</em><br>genieten</h1>
+  <p class="hero-tagline">Eerlijk eten, warme sfeer, geen fratsen</p>
+  <p>In een gezellige, vertrouwde omgeving serveren Bo en Tommie de klassiekers van de Brabantse keuken — met verse ingrediënten, grote porties en de warmte die bij Brabant hoort.</p>
+  <div class="hero-btns">
+    <a href="#menu" class="btn-terra">Bekijk de kaart</a>
+    <a href="#over" class="btn-sand">Ons verhaal</a>
+  </div>
+</section>
+
+<div class="brabant-strip">
+  <span class="brabant-item">🍳 Dagelijkse verse kaart</span>
+  <span class="brabant-item">👨‍🍳 Bo & Tommie in de keuken</span>
+  <span class="brabant-item">🌿 Eerlijke producten</span>
+  <span class="brabant-item">🍺 Brabants gezellig</span>
+</div>
+
+<section id="over" class="about">
+  <div class="about-inner">
+    <div class="about-visual">
+      🍽️
+      <div class="owners">
+        <h4>Bo & Tommie Oppers</h4>
+        <p>Eigenaren & Gastheer en -vrouw</p>
+      </div>
+    </div>
+    <div class="about-text">
+      <span class="tag">Ons Verhaal</span>
+      <h2>Geen poespas — gewoon heel goed eten in Gemert</h2>
+      <p>In het hart van Gemert — een dorp dat weet wat goed eten is — staat 't Wevershuisje. Geen tier-1 foodhype, geen Instagram-blad op je bord. Gewoon eerlijk koken met goede producten en echte warmte aan tafel.</p>
+      <p>Bo staat in de keuken, Tommie regelt de bediening. Samen zorgen ze ervoor dat je thuiskomt met een vol gevoel en de neiging om morgen meteen weer te bellen voor een tafel.</p>
+      <div class="highlight">
+        <p>💬 "Écht Brabants genieten" — dat is niet alleen een slogan. Het is een belofte aan iedereen die aan ons tafeltje schuift.</p>
+      </div>
+      <p>Woensdag tot en met zondag open voor lunch en diner. Reserveren kan telefonisch — en dat is precies zo bedoeld.</p>
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="menu-section">
+  <div class="section-head">
+    <span class="tag">De Kaart</span>
+    <h2>Vers bereid, elke dag anders</h2>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-item">
+      <div class="cat">Voorgerecht</div>
+      <h3>Soep van de Dag</h3>
+      <p>Elke dag anders — huisgemaakt van verse groenten en kruiden. Met een korstig broodje.</p>
+      <div class="prijs">Vraag naar de dagprijs</div>
+    </div>
+    <div class="menu-item">
+      <div class="cat">Klassiekers</div>
+      <h3>Brabantse Schnitzel</h3>
+      <p>Groot, knapperig en gepaneerd — met verse friet, huisgemaakte saus en een salade van het seizoen.</p>
+      <div class="prijs">Vanaf €16,50</div>
+    </div>
+    <div class="menu-item">
+      <div class="cat">Populair</div>
+      <h3>Spareribs van de Grill</h3>
+      <p>Urenlang gemarineerd en langzaam gegaard — tot het vlees van het bot valt. Met huisgemaakte BBQ-saus.</p>
+      <div class="prijs">Vanaf €19,50</div>
+    </div>
+    <div class="menu-item">
+      <div class="cat">Vegetarisch</div>
+      <h3>Groente van het Seizoen</h3>
+      <p>Verse, regionale groenten creatief bereid — geen slap laaste-keus gerecht, maar volwaardig en vol smaak.</p>
+      <div class="prijs">Vanaf €14,50</div>
+    </div>
+    <div class="menu-item">
+      <div class="cat">Dessert</div>
+      <h3>Vlaai met Slagroom</h3>
+      <p>Versgebakken Limburgse vlaai — appel, kers of rijst — met royale slagroom erop. Geen compromis.</p>
+      <div class="prijs">€6,50</div>
+    </div>
+    <div class="menu-item">
+      <div class="cat">Weekend Special</div>
+      <h3>Dagmenu</h3>
+      <p>Vrijdag, zaterdag en zondag een compleet 3-gangen menu — soep, hoofdgerecht en dessert.</p>
+      <div class="prijs">€27,50 p.p.</div>
+    </div>
+  </div>
+  <p style="text-align:center; margin-top:2rem; color:var(--text-mid); font-size:0.88rem; font-style:italic;">De kaart wisselt geregeld — bel voor de actuele gerechten van de dag.</p>
+</section>
+
+<section class="terras">
+  <h2>Lekker buiten in de Brabantse zon</h2>
+  <p>Als het weer het toelaat, gaat de buitendeur open. Ons terras is de perfecte plek voor een zomerse lunch of een rustige avond — met een koud biertje en goed gezelschap.</p>
+  <div class="terras-grid">
+    <div class="terras-badge"><strong>☀️ Zomerterras</strong>Seizoensgebonden open</div>
+    <div class="terras-badge"><strong>🌿 Rustige sfeer</strong>Weg van de drukte</div>
+    <div class="terras-badge"><strong>🍻 Lokale bieren</strong>Vers van de tap</div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="section-head">
+    <span class="tag">Kom langs</span>
+    <h2>Reserveren & Bezoek</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-block">
+      <h4>📍 Adres</h4>
+      <p>Pandelaar 26<br>5421 NH Gemert<br>Noord-Brabant</p>
+    </div>
+    <div class="contact-block">
+      <h4>📞 Telefoon</h4>
+      <p><a href="tel:0492368015">0492 – 368 015</a></p>
+      <p style="font-size:0.82rem; opacity:0.65; margin-top:0.4rem;">Reserveringen telefonisch</p>
+    </div>
+    <div class="contact-block">
+      <h4>✉️ E-mail</h4>
+      <p><a href="mailto:info@restaurantwevershuisje.nl">info@restaurantwevershuisje.nl</a></p>
+    </div>
+    <div class="contact-block">
+      <h4>🕐 Openingstijden</h4>
+      <p>Woensdag t/m Zondag<br>12:00 – 22:00</p>
+      <p style="font-size:0.82rem; opacity:0.65; margin-top:0.4rem;">Ma & Di gesloten</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="fl">'t Wevershuisje · Gemert</span>
+  <p>Pandelaar 26 · 5421 NH Gemert · 0492 – 368 015</p>
+  <p style="color:rgba(196,148,26,0.3); font-size:0.7rem;">Conceptsite door BrightSite.nl</p>
+</footer>
+
+</body>
+</html>
